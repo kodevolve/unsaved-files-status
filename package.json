@@ -1,0 +1,158 @@
+{
+  "name": "unsaved-files-statusbar-color",
+  "displayName": "Unsaved Files Status Bar Color",
+  "description": "Shows a configurable count of open unsaved files in the VS Code status bar.",
+  "version": "0.0.1",
+  "publisher": "kodevolve",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kodevolve/unsaved-files-statusbar-color.git"
+  },
+  "homepage": "https://github.com/kodevolve/unsaved-files-statusbar-color#readme",
+  "bugs": {
+    "url": "https://github.com/kodevolve/unsaved-files-statusbar-color/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "unsaved",
+    "dirty",
+    "statusbar",
+    "status bar",
+    "files"
+  ],
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:unsavedFilesStatusbarColor.showUnsavedFiles"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "unsavedFilesStatusbarColor.showUnsavedFiles",
+        "title": "Unsaved Files: Show Open Unsaved Files"
+      }
+    ],
+    "configuration": {
+      "title": "Unsaved Files Status Bar Color",
+      "properties": {
+        "unsavedFilesStatusbarColor.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the unsaved files count in the status bar."
+        },
+        "unsavedFilesStatusbarColor.includeUntitledFiles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include dirty untitled files in the count."
+        },
+        "unsavedFilesStatusbarColor.showZeroCount": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the status bar item when there are no unsaved files."
+        },
+        "unsavedFilesStatusbarColor.backgroundColorStrategy": {
+          "type": "string",
+          "default": "workbenchColorCustomization",
+          "enum": [
+            "themeColor",
+            "workbenchColorCustomization"
+          ],
+          "description": "How to apply custom status bar item backgrounds. themeColor only accepts statusBarItem.warningBackground or statusBarItem.errorBackground. workbenchColorCustomization writes the requested color to workbench.colorCustomizations for this workspace/window."
+        },
+        "unsavedFilesStatusbarColor.unsaved.icon": {
+          "type": "string",
+          "default": "$(warning)",
+          "description": "Codicon text to show before the count when there are qualifying unsaved files."
+        },
+        "unsavedFilesStatusbarColor.unsaved.label": {
+          "type": "string",
+          "default": "UNSAVED: {count}",
+          "description": "Status bar label when there are qualifying unsaved files. Use {count} for the number."
+        },
+        "unsavedFilesStatusbarColor.unsaved.tooltip": {
+          "type": "string",
+          "default": "{count} open unsaved file(s). Click to show them.",
+          "description": "Tooltip text when there are qualifying unsaved files. Use {count} for the number."
+        },
+        "unsavedFilesStatusbarColor.unsaved.color": {
+          "type": "string",
+          "default": "",
+          "description": "Foreground color when there are qualifying unsaved files. Supports CSS colors such as #ffffff or VS Code theme colors such as statusBarItem.warningForeground."
+        },
+        "unsavedFilesStatusbarColor.unsaved.backgroundColor": {
+          "type": "string",
+          "default": "",
+          "description": "Background color when there are qualifying unsaved files. Use a CSS color such as #7a1f1f, or statusBarItem.warningBackground/statusBarItem.errorBackground with themeColor."
+        },
+        "unsavedFilesStatusbarColor.clean.icon": {
+          "type": "string",
+          "default": "$(check)",
+          "description": "Codicon text to show when there are no qualifying unsaved files."
+        },
+        "unsavedFilesStatusbarColor.clean.label": {
+          "type": "string",
+          "default": "UNSAVED: 0",
+          "description": "Status bar label when there are no qualifying unsaved files. Use {count} if desired."
+        },
+        "unsavedFilesStatusbarColor.clean.tooltip": {
+          "type": "string",
+          "default": "No open unsaved files.",
+          "description": "Tooltip text when there are no qualifying unsaved files. Use {count} if desired."
+        },
+        "unsavedFilesStatusbarColor.clean.color": {
+          "type": "string",
+          "default": "",
+          "description": "Foreground color when there are no qualifying unsaved files."
+        },
+        "unsavedFilesStatusbarColor.clean.backgroundColor": {
+          "type": "string",
+          "default": "",
+          "description": "Background color when there are no qualifying unsaved files. Use #RRGGBB with workbenchColorCustomization, or leave empty for no background."
+        },
+        "unsavedFilesStatusbarColor.alignment": {
+          "type": "string",
+          "default": "left",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "description": "Where to place the status bar item."
+        },
+        "unsavedFilesStatusbarColor.priority": {
+          "type": "number",
+          "default": 100,
+          "description": "Status bar priority. Higher values appear further left within the selected alignment."
+        },
+        "unsavedFilesStatusbarColor.bounceDelay": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "description": "Milliseconds to wait before applying status bar count and style changes. Set 0 to apply changes immediately."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.8.3",
+    "@vscode/vsce": "^3.3.2"
+  }
+}
