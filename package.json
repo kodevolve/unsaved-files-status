@@ -1,0 +1,621 @@
+{
+  "name": "unsaved-files-status",
+  "displayName": "Unsaved Files Status",
+  "description": "Shows configurable status bar and Explorer views for open unsaved files.",
+  "version": "0.0.21",
+  "publisher": "kodevolve",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kodevolve/unsaved-files-status.git"
+  },
+  "homepage": "https://github.com/kodevolve/unsaved-files-status#readme",
+  "bugs": {
+    "url": "https://github.com/kodevolve/unsaved-files-status/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "unsaved",
+    "dirty",
+    "color",
+    "theme",
+    "statusbar",
+    "status bar",
+    "files"
+  ],
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:kodevolve.unsavedFilesStatus.show",
+    "onCommand:kodevolve.unsavedFilesStatus.collapseAll",
+    "onCommand:kodevolve.unsavedFilesStatus.expandAll",
+    "onCommand:kodevolve.unsavedFilesStatus.showLogs",
+    "onCommand:kodevolve.unsavedFilesStatus.navigateNext",
+    "onCommand:kodevolve.unsavedFilesStatus.navigatePrevious",
+    "onCommand:kodevolve.unsavedFilesStatus.setNavigationOrder",
+    "onCommand:kodevolve.unsavedFilesStatus.toggleNavigationWrap",
+    "onCommand:kodevolve.unsavedFilesStatus.setLoggingLevel",
+    "onView:kodevolve.unsavedFilesStatus.view"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "test:integration": "npm run compile && node ./out/test/integration/runTest.js",
+    "version:patch": "node ./scripts/bump-version.js",
+    "vscode:prepublish": "npm run compile",
+    "package": "node ./scripts/package-extension.js",
+    "package:no-bump": "vsce package"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "kodevolve.unsavedFilesStatus.show",
+        "title": "Unsaved Files Status (kodevolve): Show Open Unsaved Files"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.refresh",
+        "title": "Unsaved Files Status (kodevolve): Refresh Explorer View",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.collapseAll",
+        "title": "Unsaved Files Status (kodevolve): Collapse All",
+        "icon": "$(collapse-all)"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.expandAll",
+        "title": "Unsaved Files Status (kodevolve): Expand All",
+        "icon": "$(expand-all)"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.toggleExplorerView",
+        "title": "Unsaved Files Status (kodevolve): Toggle Explorer View"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.setExplorerLayout",
+        "title": "Unsaved Files Status (kodevolve): Set Explorer Layout"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.useFlatExplorerLayout",
+        "title": "Unsaved Files Status (kodevolve): Use Flat Explorer Layout",
+        "icon": "$(list-flat)"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.useNestedExplorerLayout",
+        "title": "Unsaved Files Status (kodevolve): Use Nested Explorer Layout",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.setExplorerTitle",
+        "title": "Unsaved Files Status (kodevolve): Set Explorer Title"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.setExplorerTreeViewDescription",
+        "title": "Unsaved Files Status (kodevolve): Set Explorer Tree View Description"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.toggleExplorerCountBadge",
+        "title": "Unsaved Files Status (kodevolve): Toggle Explorer Count Badge"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.setFilesSortOrder",
+        "title": "Unsaved Files Status (kodevolve): Set File Sort Order"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.setFilesPathFormat",
+        "title": "Unsaved Files Status (kodevolve): Set File Path Format"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.toggleExplorerExpandFoldersByDefault",
+        "title": "Unsaved Files Status (kodevolve): Toggle Explorer Expand Folders By Default"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.toggleFilesIncludeUntitled",
+        "title": "Unsaved Files Status (kodevolve): Toggle Untitled File Counting"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.toggleEnabled",
+        "title": "Unsaved Files Status (kodevolve): Toggle Extension"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.toggleStatusBar",
+        "title": "Unsaved Files Status (kodevolve): Toggle Status Bar"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.toggleStatusBarShowZeroCount",
+        "title": "Unsaved Files Status (kodevolve): Toggle Status Bar Show Zero Count"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.setStatusBarLayoutAlignment",
+        "title": "Unsaved Files Status (kodevolve): Set Status Bar Layout Alignment"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.setStatusBarColorMode",
+        "title": "Unsaved Files Status (kodevolve): Set Status Bar Color Mode"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.clearSharedColorOverrides",
+        "title": "Unsaved Files Status (kodevolve): Clear Shared Status Bar Color Overrides"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.setStatusBarBehaviorUpdateDelayMs",
+        "title": "Unsaved Files Status (kodevolve): Set Status Bar Behavior Update Delay (ms)"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.setStatusBarLayoutPriority",
+        "title": "Unsaved Files Status (kodevolve): Set Status Bar Layout Priority"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.openSettings",
+        "title": "Unsaved Files Status (kodevolve): Open Settings"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.showLogs",
+        "title": "Unsaved Files Status (kodevolve): Show Logs"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.navigateNext",
+        "title": "Unsaved Files Status (kodevolve): Go to Next Dirty File",
+        "enablement": "config.kodevolve.unsavedFilesStatus.enabled && kodevolve.unsavedFilesStatus.hasDirtyFiles"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.navigatePrevious",
+        "title": "Unsaved Files Status (kodevolve): Go to Previous Dirty File",
+        "enablement": "config.kodevolve.unsavedFilesStatus.enabled && kodevolve.unsavedFilesStatus.hasDirtyFiles"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.setNavigationOrder",
+        "title": "Unsaved Files Status (kodevolve): Set Dirty File Navigation Order"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.toggleNavigationWrap",
+        "title": "Unsaved Files Status (kodevolve): Toggle Dirty File Navigation Wrap"
+      },
+      {
+        "command": "kodevolve.unsavedFilesStatus.setLoggingLevel",
+        "title": "Unsaved Files Status (kodevolve): Set Logging Level"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "kodevolve.unsavedFilesStatus.collapseAll",
+          "when": "view == kodevolve.unsavedFilesStatus.view && kodevolve.unsavedFilesStatus.treeExpanded",
+          "group": "navigation@1"
+        },
+        {
+          "command": "kodevolve.unsavedFilesStatus.expandAll",
+          "when": "view == kodevolve.unsavedFilesStatus.view && !kodevolve.unsavedFilesStatus.treeExpanded",
+          "group": "navigation@1"
+        },
+        {
+          "command": "kodevolve.unsavedFilesStatus.useFlatExplorerLayout",
+          "when": "view == kodevolve.unsavedFilesStatus.view && config.kodevolve.unsavedFilesStatus.explorer.layout == nested",
+          "group": "navigation@2"
+        },
+        {
+          "command": "kodevolve.unsavedFilesStatus.useNestedExplorerLayout",
+          "when": "view == kodevolve.unsavedFilesStatus.view && config.kodevolve.unsavedFilesStatus.explorer.layout == flat",
+          "group": "navigation@2"
+        },
+        {
+          "command": "kodevolve.unsavedFilesStatus.refresh",
+          "when": "view == kodevolve.unsavedFilesStatus.view",
+          "group": "navigation@3"
+        },
+        {
+          "command": "kodevolve.unsavedFilesStatus.setExplorerLayout",
+          "when": "view == kodevolve.unsavedFilesStatus.view",
+          "group": "1_configure@1"
+        },
+        {
+          "command": "kodevolve.unsavedFilesStatus.toggleExplorerExpandFoldersByDefault",
+          "when": "view == kodevolve.unsavedFilesStatus.view",
+          "group": "1_configure@2"
+        },
+        {
+          "command": "kodevolve.unsavedFilesStatus.setExplorerTitle",
+          "when": "view == kodevolve.unsavedFilesStatus.view",
+          "group": "1_configure@3"
+        },
+        {
+          "command": "kodevolve.unsavedFilesStatus.setExplorerTreeViewDescription",
+          "when": "view == kodevolve.unsavedFilesStatus.view",
+          "group": "1_configure@4"
+        },
+        {
+          "command": "kodevolve.unsavedFilesStatus.toggleExplorerCountBadge",
+          "when": "view == kodevolve.unsavedFilesStatus.view",
+          "group": "1_configure@5"
+        },
+        {
+          "command": "kodevolve.unsavedFilesStatus.setFilesSortOrder",
+          "when": "view == kodevolve.unsavedFilesStatus.view",
+          "group": "1_configure@6"
+        },
+        {
+          "command": "kodevolve.unsavedFilesStatus.setFilesPathFormat",
+          "when": "view == kodevolve.unsavedFilesStatus.view",
+          "group": "1_configure@7"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "kodevolve.unsavedFilesStatus.view",
+          "name": "Unsaved Files Status (kodevolve)",
+          "when": "config.kodevolve.unsavedFilesStatus.enabled && config.kodevolve.unsavedFilesStatus.explorer.enabled",
+          "icon": "images/view-icon.svg",
+          "contextualTitle": "Unsaved Files Status (kodevolve)"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Unsaved Files Status (kodevolve)",
+      "properties": {
+        "kodevolve.unsavedFilesStatus.enabled": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Enable the Unsaved Files Status extension. When disabled, both the status bar item and Explorer view are hidden."
+        },
+        "kodevolve.unsavedFilesStatus.files.includeUntitled": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Include open untitled files in the count, even before they contain text."
+        },
+        "kodevolve.unsavedFilesStatus.files.sortOrder": {
+          "type": "string",
+          "scope": "window",
+          "default": "type",
+          "enum": [
+            "type",
+            "name",
+            "openOrder"
+          ],
+          "enumDescriptions": [
+            "Group named and untitled files separately, with a count for each group.",
+            "Show one list sorted alphabetically by file name.",
+            "Show one list using VS Code's document order."
+          ],
+          "description": "How unsaved files are organized in the Explorer view and command list."
+        },
+        "kodevolve.unsavedFilesStatus.files.pathFormat": {
+          "type": "string",
+          "scope": "window",
+          "default": "relative",
+          "enum": [
+            "relative",
+            "absolute",
+            "hidden"
+          ],
+          "enumDescriptions": [
+            "Show paths relative to the workspace.",
+            "Show complete file paths.",
+            "Show file names without paths."
+          ],
+          "description": "How named file paths are displayed in the Explorer view, picker, and status bar tooltip."
+        },
+        "kodevolve.unsavedFilesStatus.navigation.order": {
+          "type": "string",
+          "scope": "window",
+          "default": "editorOrder",
+          "enum": [
+            "editorOrder",
+            "alphabetical",
+            "workspacePath",
+            "fileType",
+            "recentlyUsed",
+            "namedFirst"
+          ],
+          "enumDescriptions": [
+            "Navigate in visible editor tab order.",
+            "Navigate alphabetically by file name.",
+            "Navigate alphabetically by workspace-relative or displayed path.",
+            "Group by file extension, then navigate alphabetically.",
+            "Navigate from the most recently active dirty file to the least recent.",
+            "Navigate named files first, followed by untitled files."
+          ],
+          "description": "Order used by the next and previous dirty file commands."
+        },
+        "kodevolve.unsavedFilesStatus.navigation.wrap": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Continue from the opposite end after reaching the first or last dirty file."
+        },
+        "kodevolve.unsavedFilesStatus.logging.level": {
+          "type": "string",
+          "scope": "window",
+          "default": "info",
+          "enum": [
+            "error",
+            "warning",
+            "info",
+            "verbose"
+          ],
+          "enumDescriptions": [
+            "Log errors only.",
+            "Log warnings and errors.",
+            "Log normal lifecycle information, warnings, and errors.",
+            "Log detailed document tracking and color customization activity."
+          ],
+          "description": "Minimum detail written to the Unsaved Files Status (kodevolve) log channel."
+        },
+        "kodevolve.unsavedFilesStatus.explorer.enabled": {
+          "type": "boolean",
+          "scope": "window",
+          "default": false,
+          "description": "Show the Unsaved Files Status view in Explorer. The view can be moved to another sidebar from its context menu."
+        },
+        "kodevolve.unsavedFilesStatus.explorer.title": {
+          "type": "string",
+          "scope": "window",
+          "default": "Unsaved Files Status",
+          "description": "Visible title for the Explorer view. Leave empty to use Unsaved Files Status. VS Code may combine it with the view container title after the view is moved."
+        },
+        "kodevolve.unsavedFilesStatus.explorer.showBadge": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Show the total dirty file count as a native view badge. VS Code decides where the badge appears for the current view location."
+        },
+        "kodevolve.unsavedFilesStatus.explorer.treeViewDescription": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional secondary Explorer title text. Use {count} for the total dirty file count. VS Code decides where this text appears; it is not a hover tooltip."
+        },
+        "kodevolve.unsavedFilesStatus.explorer.layout": {
+          "type": "string",
+          "scope": "window",
+          "default": "nested",
+          "enum": [
+            "nested",
+            "flat"
+          ],
+          "enumDescriptions": [
+            "Show named files beneath collapsible folder nodes.",
+            "Show files without folder nodes."
+          ],
+          "description": "How files are presented in the Explorer view."
+        },
+        "kodevolve.unsavedFilesStatus.explorer.expandFoldersByDefault": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Expand folder nodes when the Explorer view is first rendered or refreshed."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.enabled": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Show the dirty files count in the status bar."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.behavior.showZeroCount": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Show the status bar item when there are no unsaved files."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.behavior.updateDelayMs": {
+          "type": "number",
+          "scope": "window",
+          "default": 0,
+          "minimum": 0,
+          "description": "Milliseconds to wait before applying status bar count and style changes. Set 0 to apply changes immediately."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.layout.alignment": {
+          "type": "string",
+          "scope": "window",
+          "default": "left",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "description": "Where to place the status bar item."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.layout.priority": {
+          "type": "number",
+          "scope": "window",
+          "default": 100,
+          "description": "Status bar priority. Higher values appear further left within the selected alignment."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.clean.icon": {
+          "type": "string",
+          "scope": "window",
+          "default": "$(check)",
+          "description": "Codicon text to show when there are no qualifying dirty files."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.clean.label": {
+          "type": "string",
+          "scope": "window",
+          "default": "UNSAVED: 0",
+          "description": "Status bar label when there are no qualifying dirty files. Use {count} if desired."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.clean.tooltip": {
+          "type": "string",
+          "scope": "window",
+          "default": "No open unsaved files.",
+          "description": "Tooltip text when there are no qualifying dirty files. Use {count} if desired."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.dirty.icon": {
+          "type": "string",
+          "scope": "window",
+          "default": "$(warning)",
+          "description": "Codicon text to show before the count when there are qualifying dirty files."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.dirty.label": {
+          "type": "string",
+          "scope": "window",
+          "default": "UNSAVED: {count}",
+          "description": "Status bar label when there are qualifying dirty files. Use {count} for the number."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.dirty.tooltip": {
+          "type": "string",
+          "scope": "window",
+          "default": "{count} open dirty file(s). Click to show them.",
+          "description": "Tooltip text when there are qualifying dirty files. Use {count} for the number."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.mode": {
+          "type": "string",
+          "scope": "window",
+          "default": "foregroundOnly",
+          "enum": [
+            "foregroundOnly",
+            "themeBackground",
+            "activeCustomBackground",
+            "customBackground"
+          ],
+          "enumDescriptions": [
+            "Apply foreground colors without changing shared VS Code status bar background tokens. Configured background colors are ignored.",
+            "Use statusBarItem.warningBackground or statusBarItem.errorBackground without overriding the active theme colors.",
+            "Apply arbitrary foreground and background colors by writing only the currently visible state shared channel. This reduces collisions, but state changes require a settings update.",
+            "Apply arbitrary foreground and background colors by writing both shared workbench.colorCustomizations channels. State changes are faster, but other status bar items can be affected."
+          ],
+          "description": "How Unsaved Files Status (kodevolve) applies status bar colors. Use foregroundOnly for the most reliable behavior. Arbitrary custom backgrounds require a shared mode because VS Code exposes only shared semantic background tokens."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.clean.default.foreground": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Foreground color when there are no qualifying dirty files."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.clean.default.background": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Background color when there are no qualifying dirty files. Use #RRGGBB with a custom background mode, or leave empty for no background."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.clean.light.foreground": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional foreground color override for the clean state when the active VS Code theme is light."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.clean.light.background": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional background color override for the clean state when the active VS Code theme is light."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.clean.dark.foreground": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional foreground color override for the clean state when the active VS Code theme is dark."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.clean.dark.background": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional background color override for the clean state when the active VS Code theme is dark."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.clean.highContrast.foreground": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional foreground color override for the clean state when the active VS Code theme is high contrast."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.clean.highContrast.background": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional background color override for the clean state when the active VS Code theme is high contrast."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.clean.highContrastLight.foreground": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional foreground color override for the clean state when the active VS Code theme is high contrast light."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.clean.highContrastLight.background": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional background color override for the clean state when the active VS Code theme is high contrast light."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.dirty.default.foreground": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Foreground color when there are qualifying dirty files. Supports CSS colors such as #ffffff or VS Code theme colors such as statusBarItem.warningForeground."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.dirty.default.background": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Background color when there are qualifying dirty files. Use a CSS color such as #7a1f1f with a custom background mode, or statusBarItem.warningBackground/statusBarItem.errorBackground with themeBackground."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.dirty.light.foreground": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional foreground color override for the dirty state when the active VS Code theme is light."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.dirty.light.background": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional background color override for the dirty state when the active VS Code theme is light."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.dirty.dark.foreground": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional foreground color override for the dirty state when the active VS Code theme is dark."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.dirty.dark.background": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional background color override for the dirty state when the active VS Code theme is dark."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.dirty.highContrast.foreground": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional foreground color override for the dirty state when the active VS Code theme is high contrast."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.dirty.highContrast.background": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional background color override for the dirty state when the active VS Code theme is high contrast."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.dirty.highContrastLight.foreground": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional foreground color override for the dirty state when the active VS Code theme is high contrast light."
+        },
+        "kodevolve.unsavedFilesStatus.statusBar.colors.dirty.highContrastLight.background": {
+          "type": "string",
+          "scope": "window",
+          "default": "",
+          "description": "Optional background color override for the dirty state when the active VS Code theme is high contrast light."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^5.8.3"
+  }
+}

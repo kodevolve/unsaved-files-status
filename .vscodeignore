@@ -1,0 +1,16 @@
+.vscode/**
+.vscode-test/**
+src/**
+scripts/**
+out/test/**
+node_modules/**
+vsix/**
+images/icon.svg
+.gitignore
+tsconfig.json
+*.test.js
+*.vsix
+BACKLOG.md
+MARKETPLACE.md
+VSCODE_API_PROPOSAL.md
+package-lock.json
